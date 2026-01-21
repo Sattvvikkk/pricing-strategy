@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIQLO AI Platform | Dynamic Pricing & Customer Intelligence</title>
+    <meta name="description" content="Enterprise AI/ML Dashboard for UNIQLO - Dynamic Pricing, Customer Analytics, TQM">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/uniqlo-styles.css">
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>Generating AI insights...</p>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="assets/uniqlo-logo.png" alt="UNIQLO Logo" style="height: 40px; margin-right: 10px;">
+                <span class="logo-text">UNIQLO<span class="text-primary">AI</span></span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-label">Overview</span>
+                <a href="#" class="nav-item active" data-module="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Executive Dashboard</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-label">AI Modules</span>
+                <a href="#" class="nav-item" data-module="pricing">
+                    <span class="nav-icon">💰</span>
+                    <span>Dynamic Pricing</span>
+                </a>
+                <a href="#" class="nav-item" data-module="forecasting">
+                    <span class="nav-icon">📈</span>
+                    <span>Demand Forecasting</span>
+                </a>
+                <a href="#" class="nav-item" data-module="customer">
+                    <span class="nav-icon">👥</span>
+                    <span>Customer Intelligence</span>
+                </a>
+                <a href="#" class="nav-item" data-module="inventory">
+                    <span class="nav-icon">📦</span>
+                    <span>Inventory Control</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-label">Quality & Ops</span>
+                <a href="#" class="nav-item" data-module="tqm">
+                    <span class="nav-icon">🏭</span>
+                    <span>TQM & Suppliers</span>
+                </a>
+                <a href="#" class="nav-item" data-module="benchmarking">
+                    <span class="nav-icon">🎯</span>
+                    <span>Competitive Benchmarking</span>
+                </a>
+                <a href="#" class="nav-item" data-module="simulator">
+                    <span class="nav-icon">🧪</span>
+                    <span>ROI Simulator</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar" style="background: var(--primary);">UQ</div>
+                <div class="user-details">
+                    <span class="user-name">Uniqlo Admin</span>
+                    <span class="user-role">Enterprise</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button id="menuToggle" class="menu-toggle">☰</button>
+                <div class="search-box">
+                    <input type="text" id="globalSearch" placeholder="Search products, SKUs, or categories...">
+                    <div id="searchResults" class="search-results-dropdown"></div>
+                </div>
+            </div>
+            <div class="header-right">
+                <span id="currentDate" class="date-display"></span>
+                <button id="themeToggle" class="icon-btn" title="Toggle Theme">☀️</button>
+                <button class="icon-btn notification-btn" title="Alerts">
+                    🔔
+                    <span class="notification-badge">3</span>
+                </button>
+                <button id="loadDataBtn" class="btn btn-primary">
+                    <span>⚡</span> Load Data
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Module -->
+        <section id="module-dashboard" class="module active">
+            <div class="module-header">
+                <div>
+                    <h1>Executive Dashboard</h1>
+                    <p>Real-time AI-powered insights for UNIQLO India</p>
+                </div>
+                <div class="header-actions">
+                    <button id="exportReport" class="btn btn-secondary">📥 Export Report</button>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon revenue">💰</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Total Revenue</span>
+                        <span class="kpi-value" id="kpi-revenue">₹0</span>
+                        <span class="kpi-trend up">↑ 12.5% vs last month</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon profit">📈</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Gross Profit</span>
+                        <span class="kpi-value" id="kpi-profit">₹0</span>
+                        <span class="kpi-trend up">↑ 8.3% margin improvement</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon orders">🛒</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Total Orders</span>
+                        <span class="kpi-value" id="kpi-orders">0</span>
+                        <span class="kpi-trend up">↑ 15.2% growth</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon customers">👥</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Active Customers</span>
+                        <span class="kpi-value" id="kpi-customers">0</span>
+                        <span class="kpi-trend">🎯 2000 target</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon aov">💳</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Avg Order Value</span>
+                        <span class="kpi-value" id="kpi-aov">₹0</span>
+                        <span class="kpi-trend up">↑ vs Bewakoof benchmark</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon margin">📊</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Gross Margin</span>
+                        <span class="kpi-value" id="kpi-margin">0%</span>
+                        <span class="kpi-trend">Target: 42%</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon returns">↩️</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Return Rate</span>
+                        <span class="kpi-value" id="kpi-returns">0%</span>
+                        <span class="kpi-trend down">↓ Reduce to 15%</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon rating">⭐</div>
+                    <div class="kpi-content">
+                        <span class="kpi-label">Avg Rating</span>
+                        <span class="kpi-value" id="kpi-rating">0</span>
+                        <span class="kpi-trend">Customer satisfaction</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-grid">
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3>Revenue & Profit Trends</h3>
+                        <span class="chart-period">Last 15 days</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Customer Segments</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="segmentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Category Performance</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Conversion Funnel</h3>
+                    </div>
+                    <div class="chart-container funnel-container" id="funnelChart">
+                        <!-- Funnel rendered by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Recommendations -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>🤖 AI Recommendations</h2>
+                    <span class="badge badge-primary">Powered by ML</span>
+                </div>
+                <div class="recommendations-grid" id="aiRecommendations">
+                    <p class="empty-state">Load data to see AI-powered recommendations</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Pricing Module -->
+        <section id="module-pricing" class="module">
+            <div class="module-header">
+                <div>
+                    <h1>Dynamic Pricing Engine</h1>
+                    <p>AI-powered price optimization with explainability</p>
+                </div>
+                <div id="pricing-filter-info" class="filter-badge" style="display: none;">
+                    <span>Filtering: <strong id="pricing-filter-sku"></strong></span>
+                    <button onclick="window.uniqloApp.clearFilters()" class="btn-clear">✕ Clear</button>
+                </div>
+                <div class="header-actions">
+                    <button id="exportPricing" class="btn btn-secondary">📥 Export</button>
+                </div>
+            </div>
+
+            <!-- Optimization Controls -->
+            <div class="control-panel">
+                <div class="control-group">
+                    <label>Optimization Strategy</label>
+                    <select id="optStrategy">
+                        <option value="maximize_profit">Maximize Profit</option>
+                        <option value="maximize_revenue">Maximize Revenue</option>
+                        <option value="competitive">Competitive Pricing</option>
+                        <option value="penetration">Market Penetration</option>
+                        <option value="premium">Premium Positioning</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Competitor Weight: <span id="compWeightVal">30%</span></label>
+                    <input type="range" id="competitorWeight" min="0" max="100" value="30"
+                        oninput="document.getElementById('compWeightVal').textContent = this.value + '%'">
+                </div>
+                <div class="control-group">
+                    <label>Margin Floor: <span id="marginFloorVal">15%</span></label>
+                    <input type="range" id="marginFloor" min="5" max="40" value="15"
+                        oninput="document.getElementById('marginFloorVal').textContent = this.value + '%'">
+                </div>
+                <button id="runOptimization" class="btn btn-primary btn-large">
+                    🚀 Run Optimization
+                </button>
+            </div>
+
+            <!-- Optimization Summary -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-value" id="opt-products">0</span>
+                    <span class="stat-label">Products Analyzed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value text-success" id="opt-increases">0</span>
+                    <span class="stat-label">Price Increases</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value text-danger" id="opt-decreases">0</span>
+                    <span class="stat-label">Price Decreases</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value text-primary" id="opt-profit">₹0</span>
+                    <span class="stat-label">Projected Profit Lift</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="opt-confidence">0%</span>
+                    <span class="stat-label">Avg Confidence</span>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Price Optimization Results</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="priceOptChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Competitor Price Position</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="competitorChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Table -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Pricing Recommendations</h2>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Current</th>
+                                <th>Recommended</th>
+                                <th>Change</th>
+                                <th>Confidence</th>
+                                <th>Impact</th>
+                                <th>Explain</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pricingTableBody">
+                            <tr>
+                                <td colspan="8" class="empty-state">Run optimization to see recommendations</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Industry KPI Benchmarks -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>📊 Industry KPI Benchmarks</h2>
+                    <span class="badge badge-info">vs Fashion E-commerce Avg</span>
+                </div>
+                <div class="stats-row" id="industryKpiStats">
+                    <div class="stat-card">
+                        <span class="stat-value" id="kpi-ppi">100</span>
+                        <span class="stat-label">Price Position Index</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="kpi-win-rate">50%</span>
+                        <span class="stat-label">Avg Win Rate</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="kpi-health-score">0</span>
+                        <span class="stat-label">Health Score</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value text-warning" id="kpi-markdown-count">0</span>
+                        <span class="stat-label">Markdown Needed</span>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>UNIQLO</th>
+                                <th>Industry Avg</th>
+                                <th>Gap</th>
+                                <th>Status</th>
+                                <th>Insight</th>
+                            </tr>
+                        </thead>
+                        <tbody id="industryKpiTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Load data to see industry benchmarks</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Win Rate Analysis -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>🏆 Win Rate Analysis</h2>
+                    <span class="badge badge-primary">Price Competitiveness</span>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Product</th>
+                                <th>Our Price</th>
+                                <th>Competitor Avg</th>
+                                <th>Gap</th>
+                                <th>Rating</th>
+                                <th>Win Rate</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="winRateTableBody">
+                            <tr>
+                                <td colspan="8" class="empty-state">Load data to see win rate analysis</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Markdown Optimization -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>🏷️ Markdown Optimization</h2>
+                    <span class="badge badge-warning">Clearance Recommendations</span>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Product</th>
+                                <th>Current Price</th>
+                                <th>Stock</th>
+                                <th>Days of Stock</th>
+                                <th>Markdown %</th>
+                                <th>Urgency</th>
+                                <th>Optimal Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="markdownTableBody">
+                            <tr>
+                                <td colspan="8" class="empty-state">Load data to see markdown recommendations</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demand Forecasting Module -->
+        <section id="module-forecasting" class="module">
+            <div class="module-header">
+                <div>
+                    <h1>Demand Forecasting</h1>
+                    <p>Multi-horizon predictions with seasonality analysis</p>
+                </div>
+                <div class="header-actions">
+                    <button id="runOverallForecast" class="btn btn-primary">
+                        📈 Run Overall Forecast
+                    </button>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3>30-Day Demand Forecast</h3>
+                        <span class="badge badge-info">AI Predicted</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="demandForecastChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Seasonality Index</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="seasonalityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Category Trends (WoW)</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Products -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>🔥 Trending Products</h2>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Rating</th>
+                                <th>Recent Orders</th>
+                                <th>Forecast (30d)</th>
+                                <th>Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trendingTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-state">Load data to see trending products</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Intelligence Module -->
+        <section id="module-customer" class="module">
+            <div class="module-header">
+                <div>
+                    <h1>Customer Intelligence</h1>
+                    <p>CLTV, Churn Prediction & RFM Segmentation</p>
+                </div>
+            </div>
+
+            <!-- Customer KPIs -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-value" id="cust-total">0</span>
+                    <span class="stat-label">Total Customers</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="cust-avgcltv">₹0</span>
+                    <span class="stat-label">Avg CLTV</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value text-danger" id="cust-atrisk">0</span>
+                    <span class="stat-label">At-Risk Customers</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value text-warning" id="cust-potential-loss">₹0</span>
+                    <span class="stat-label">Potential Revenue Loss</span>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>CLTV Distribution</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="cltvChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Churn Risk Distribution</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="churnChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3>Cohort Retention Analysis</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="cohortChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- At-Risk Customers -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>⚠️ At-Risk Customers</h2>
+                    <span class="badge badge-danger">Action Required</span>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Segment</th>
+                                <th>Churn Risk</th>
+                                <th>Risk Factors</th>
+                                <th>Recommended Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="atRiskTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">Load data to see at-risk customers</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Inventory Control Module -->
+        <section id="module-inventory" class="module">
+            <div class="module-header">
+                <div>
+                    <h1>Inventory Control</h1>
+                    <p>Stock optimization across 4 warehouses</p>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-value text-danger" id="inv-critical">0</span>
+                    <span class="stat-label">Critical Stock</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value text-warning" id="inv-low">0</span>
+                    <span class="stat-label">Low Stock</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value text-success" id="inv-optimal">0</span>
+                    <span class="stat-label">Optimal</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value text-info" id="inv-excess">0</span>
+                    <span class="stat-label">Excess Stock</span>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>🚨 Low Stock Alerts</h2>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Warehouse</th>
+                                <th>Current Stock</th>
+                                <th>Reorder Point</th>
+                                <th>Days Left</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lowStockTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Load data to see inventory alerts</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TQM Module -->
+        <section id="module-tqm" class="module">
+            <div class="module-header">
+                <div>
+                    <h1>TQM & Supplier Management</h1>
+                    <p>Quality metrics, SPC charts, and CAPA tracking</p>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-value" id="tqm-return-rate">0%</span>
+                    <span class="stat-label">Return Rate</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="tqm-defect-rate">0%</span>
+                    <span class="stat-label">Quality Defect Rate</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="tqm-supplier-score">0</span>
+                    <span class="stat-label">Avg Supplier Score</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value text-warning" id="tqm-open-capa">0</span>
+                    <span class="stat-label">Open CAPAs</span>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Supplier Performance Radar</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="supplierChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Defect Pareto Analysis</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="paretoChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3>SPC Control Chart - Defect Rate</h3>
+                        <span class="badge badge-success">In Control</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="spcChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supplier Table -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>Supplier Scorecard</h2>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Supplier</th>
+                                <th>Specialty</th>
+                                <th>Defect Rate</th>
+                                <th>On-Time %</th>
+                                <th>Grade</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="supplierTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Load data to see supplier scores</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CAPA Table -->
+            <div class="section">
+                <div class="section-header">
+                    <h2>CAPA Tracker</h2>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>CAPA ID</th>
+                                <th>Priority</th>
+                                <th>Issue</th>
+                                <th>Corrective Action</th>
+                                <th>Owner</th>
+                                <th>Target Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="capaTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state">Load data to see CAPA items</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competitive Benchmarking Module -->
+        <section id="module-benchmarking" class="module">
+            <div class="module-header">
+                <div>
+                    <h1>Competitive Benchmarking</h1>
+                    <p>Strategic comparison vs Bewakoof, The Souled Store, Snitch & Urbanic</p>
+                </div>
+                <div id="bench-filter-info" class="filter-badge" style="display: none;">
+                    <span>Filtering: <strong id="bench-filter-sku"></strong></span>
+                    <button onclick="window.uniqloApp.clearFilters()" class="btn-clear">✕ Clear</button>
+                </div>
+                <div class="header-actions">
+                    <button id="exportBenchmark" class="btn btn-secondary">📥 Export Report</button>
+                </div>
+            </div>
+
+            <!-- CEO Scorecard -->
+            <div class="scorecard-panel">
+                <div class="scorecard-header">
+                    <div class="score-circle" id="benchmark-score">
+                        <span class="score-value">0</span>
+                        <span class="score-label">Score</span>
+                    </div>
+                    <div class="score-details">
+                        <h2>Competitive Position: <span id="benchmark-grade" class="badge badge-warning">-</span></h2>
+                        <p>Where are we losing compared to competitors?</p>
+                    </div>
+                </div>
+                <div class="score-breakdown">
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Price Competitiveness</span>
+                        <div class="breakdown-bar">
+                            <div class="fill" id="price-comp-bar" style="width: 0%"></div>
+                        </div>
+                        <span class="breakdown-value" id="price-comp-score">0</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Customer Experience</span>
+                        <div class="breakdown-bar">
+                            <div class="fill" id="cx-comp-bar" style="width: 0%"></div>
+                        </div>
+                        <span class="breakdown-value" id="cx-comp-score">0</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span class="breakdown-label">Operational Excellence</span>
+                        <div class="breakdown-bar">
+                            <div class="fill" id="ops-comp-bar" style="width: 0%"></div>
+                        </div>
+                        <span class="breakdown-value" id="ops-comp-score">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Selector -->
+            <div class="brand-selector-panel">
+                <h3>🎯 Select Competitor to Compare</h3>
+                <div class="brand-cards" id="brandCards">
+                    <div class="brand-card active" data-brand="Bewakoof">
+                        <div class="brand-logo">🟡</div>
+                        <div class="brand-info">
+                            <span class="brand-name">Bewakoof</span>
+                            <span class="brand-type">Youth Streetwear</span>
+                        </div>
+                        <div class="brand-score">
+                            <span class="score">4.3</span>
+                            <span class="label">Rating</span>
+                        </div>
+                    </div>
+                    <div class="brand-card" data-brand="The Souled Store">
+                        <div class="brand-logo">🟣</div>
+                        <div class="brand-info">
+                            <span class="brand-name">The Souled Store</span>
+                            <span class="brand-type">Pop Culture Fashion</span>
+                        </div>
+                        <div class="brand-score">
+                            <span class="score">4.4</span>
+                            <span class="label">Rating</span>
+                        </div>
+                    </div>
+                    <div class="brand-card" data-brand="Snitch">
+                        <div class="brand-logo">⚫</div>
+                        <div class="brand-info">
+                            <span class="brand-name">Snitch</span>
+                            <span class="brand-type">Men's Trendy</span>
+                        </div>
+                        <div class="brand-score">
+                            <span class="score">4.2</span>
+                            <span class="label">Rating</span>
+                        </div>
+                    </div>
+                    <div class="brand-card" data-brand="Urbanic">
+                        <div class="brand-logo">🩷</div>
+                        <div class="brand-info">
+                            <span class="brand-name">Urbanic</span>
+                            <span class="brand-type">Women's Fast Fashion</span>
+                        </div>
+                        <div class="brand-score">
+                            <span class="score">4.1</span>
+                            <span class="label">Rating</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="brand-selector-hint">Click a competitor to update all comparisons below</p>
+            </div>
+
+            <!-- Executive Action Summary -->
+            <div class="action-summary-panel">
+                <div class="action-summary-header">
+                    <h3>📋 Executive Action Plan</h3>
+                    <span class="badge badge-primary">What To Do Next</span>
+                </div>
+                <div class="action-summary-content" id="actionSummaryContent">
+                    <div class="action-priority critical">
+                        <div class="priority-badge">🔴 CRITICAL</div>
+                        <div class="action-details">
+                            <h4 id="action-critical-title">Loading...</h4>
+                            <p id="action-critical-desc">Analyzing competitive position...</p>
+                            <span class="action-impact" id="action-critical-impact">-</span>
+                        </div>
+                    </div>
+                    <div class="action-priority high">
+                        <div class="priority-badge">🟠 HIGH</div>
+                        <div class="action-details">
+                            <h4 id="action-high-title">Loading...</h4>
+                            <p id="action-high-desc">Analyzing competitive position...</p>
+                            <span class="action-impact" id="action-high-impact">-</span>
+                        </div>
+                    </div>
+                    <div class="action-priority medium">
+                        <div class="priority-badge">🟡 MEDIUM</div>
+                        <div class="action-details">
+                            <h4 id="action-medium-title">Loading...</h4>
+                            <p id="action-medium-desc">Analyzing competitive position...</p>
+                            <span class="action-impact" id="action-medium-impact">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-summary-footer">
+                    <div class="total-roi">
+                        <span class="roi-label">Total Potential Monthly ROI</span>
+                        <span class="roi-value" id="total-monthly-roi">₹0</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="window.uniqloApp?.showModule('pricing')">
+                        🚀 Start with Pricing Optimization
+                    </button>
+                </div>
+            </div>
+
+            <!-- Benchmarking Tabs -->
+            <div class="tabs-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="pricing-bench">💰 Pricing</button>
+                    <button class="tab-btn" data-tab="cx-bench">⭐ Customer Experience</button>
+                    <button class="tab-btn" data-tab="market-position">📊 Market Position</button>
+                    <button class="tab-btn" data-tab="digital-presence">🌐 Digital Metrics</button>
+                    <button class="tab-btn" data-tab="discount-bench">🏷️ Discounts</button>
+                    <button class="tab-btn" data-tab="ai-recs">🤖 AI Recommendations</button>
+                </div>
+
+                <!-- Pricing Benchmarking Tab -->
+                <div id="tab-pricing-bench" class="tab-content active">
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <span class="stat-value" id="bench-analyzed">0</span>
+                            <span class="stat-label">Products Analyzed</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value text-danger" id="bench-overpriced">0</span>
+                            <span class="stat-label">Overpriced</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value text-success" id="bench-competitive">0</span>
+                            <span class="stat-label">Competitive</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value text-info" id="bench-underpriced">0</span>
+                            <span class="stat-label">Underpriced</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="bench-avg-index">1.00</span>
+                            <span class="stat-label">Avg Price Index</span>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Price Index Heatmap</h3>
+                                <span class="badge badge-info">vs Competitors</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="priceHeatmapChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Us vs Competitors Radar</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="benchmarkRadarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SKU Price Comparison Table -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>SKU-Level Price Benchmarking</h2>
+                            <span class="badge badge-primary">AI Analyzed</span>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Our Price</th>
+                                        <th>Competitor Avg</th>
+                                        <th>Gap</th>
+                                        <th>Position</th>
+                                        <th>AI Recommendation</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="benchPricingTableBody">
+                                    <tr>
+                                        <td colspan="8" class="empty-state">Load data to see benchmarking</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CX Benchmarking Tab -->
+                <div id="tab-cx-bench" class="tab-content">
+                    <div class="cx-comparison-grid">
+                        <div class="cx-metric-card">
+                            <h4>Average Rating</h4>
+                            <div class="metric-comparison">
+                                <div class="our-metric">
+                                    <span class="metric-label">UNIQLO</span>
+                                    <span class="metric-value" id="cx-our-rating">0</span>
+                                </div>
+                                <div class="vs-badge">VS</div>
+                                <div class="comp-metric">
+                                    <span class="metric-label">Bewakoof</span>
+                                    <span class="metric-value">4.3</span>
+                                </div>
+                            </div>
+                            <div class="gap-indicator" id="rating-gap"></div>
+                        </div>
+                        <div class="cx-metric-card">
+                            <h4>Return Rate</h4>
+                            <div class="metric-comparison">
+                                <div class="our-metric">
+                                    <span class="metric-label">UNIQLO</span>
+                                    <span class="metric-value" id="cx-our-returns">0%</span>
+                                </div>
+                                <div class="vs-badge">VS</div>
+                                <div class="comp-metric">
+                                    <span class="metric-label">Bewakoof</span>
+                                    <span class="metric-value">12%</span>
+                                </div>
+                            </div>
+                            <div class="gap-indicator" id="return-gap"></div>
+                        </div>
+                        <div class="cx-metric-card">
+                            <h4>Delivery Days</h4>
+                            <div class="metric-comparison">
+                                <div class="our-metric">
+                                    <span class="metric-label">UNIQLO</span>
+                                    <span class="metric-value" id="cx-our-delivery">0</span>
+                                </div>
+                                <div class="vs-badge">VS</div>
+                                <div class="comp-metric">
+                                    <span class="metric-label">Bewakoof</span>
+                                    <span class="metric-value">3.2</span>
+                                </div>
+                            </div>
+                            <div class="gap-indicator" id="delivery-gap"></div>
+                        </div>
+                        <div class="cx-metric-card">
+                            <h4>NPS Score</h4>
+                            <div class="metric-comparison">
+                                <div class="our-metric">
+                                    <span class="metric-label">UNIQLO</span>
+                                    <span class="metric-value" id="cx-our-nps">0</span>
+                                </div>
+                                <div class="vs-badge">VS</div>
+                                <div class="comp-metric">
+                                    <span class="metric-label">Bewakoof</span>
+                                    <span class="metric-value">45</span>
+                                </div>
+                            </div>
+                            <div class="gap-indicator" id="nps-gap"></div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card large">
+                            <div class="chart-header">
+                                <h3>CX Comparison by Competitor</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="cxComparisonChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CX Priority Actions -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>🎯 Priority CX Actions</h2>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Priority</th>
+                                        <th>Area</th>
+                                        <th>Recommended Action</th>
+                                        <th>Expected ROI</th>
+                                        <th>Effort</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cxActionsTableBody">
+                                    <tr>
+                                        <td colspan="5" class="empty-state">Load data to see CX actions</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market Position Tab -->
+                <div id="tab-market-position" class="tab-content">
+                    <div class="section-header">
+                        <h2>📊 Competitive Market Position Analysis</h2>
+                        <span class="badge badge-primary">Industry Benchmarks</span>
+                    </div>
+
+                    <div class="market-position-grid">
+                        <!-- Market Share -->
+                        <div class="market-card">
+                            <h4>🎯 Estimated Market Share</h4>
+                            <div class="market-share-visual">
+                                <div class="share-bar-container">
+                                    <div class="share-bar uniqlo" style="width: 18%">
+                                        <span>UNIQLO 18%</span>
+                                    </div>
+                                    <div class="share-bar bewakoof" style="width: 22%">
+                                        <span>Bewakoof 22%</span>
+                                    </div>
+                                    <div class="share-bar souled" style="width: 15%">
+                                        <span>Souled Store 15%</span>
+                                    </div>
+                                    <div class="share-bar snitch" style="width: 12%">
+                                        <span>Snitch 12%</span>
+                                    </div>
+                                    <div class="share-bar others" style="width: 33%">
+                                        <span>Others 33%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="insight-text">UNIQLO holds 18% market share in D2C fashion, ranking 2nd among
+                                premium brands</p>
+                        </div>
+
+                        <!-- Brand Perception -->
+                        <div class="market-card">
+                            <h4>🧠 Brand Perception Index</h4>
+                            <div class="perception-metrics">
+                                <div class="perception-item">
+                                    <span class="perception-label">Quality</span>
+                                    <div class="perception-bar">
+                                        <div class="fill" style="width: 92%"></div>
+                                    </div>
+                                    <span class="perception-score">92</span>
+                                </div>
+                                <div class="perception-item">
+                                    <span class="perception-label">Value</span>
+                                    <div class="perception-bar">
+                                        <div class="fill" style="width: 78%"></div>
+                                    </div>
+                                    <span class="perception-score">78</span>
+                                </div>
+                                <div class="perception-item">
+                                    <span class="perception-label">Style</span>
+                                    <div class="perception-bar">
+                                        <div class="fill" style="width: 85%"></div>
+                                    </div>
+                                    <span class="perception-score">85</span>
+                                </div>
+                                <div class="perception-item">
+                                    <span class="perception-label">Trust</span>
+                                    <div class="perception-bar">
+                                        <div class="fill" style="width: 95%"></div>
+                                    </div>
+                                    <span class="perception-score">95</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Category Leadership -->
+                        <div class="market-card">
+                            <h4>🏆 Category Leadership</h4>
+                            <div class="category-leadership">
+                                <div class="category-item leader">
+                                    <span class="category-name">Basics & Essentials</span>
+                                    <span class="position-badge">🥇 Leader</span>
+                                </div>
+                                <div class="category-item strong">
+                                    <span class="category-name">Premium Innerwear</span>
+                                    <span class="position-badge">🥈 Strong</span>
+                                </div>
+                                <div class="category-item competitive">
+                                    <span class="category-name">Casualwear</span>
+                                    <span class="position-badge">🥉 Competitive</span>
+                                </div>
+                                <div class="category-item weak">
+                                    <span class="category-name">Streetwear</span>
+                                    <span class="position-badge">⚠️ Weak</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Competitive SWOT -->
+                        <div class="market-card full-width">
+                            <h4>📋 SWOT Analysis vs Competitors</h4>
+                            <div class="swot-grid">
+                                <div class="swot-item strengths">
+                                    <h5>💪 Strengths</h5>
+                                    <ul>
+                                        <li>Global brand recognition</li>
+                                        <li>Superior material technology (HEATTECH/AIRism)</li>
+                                        <li>Consistent quality across products</li>
+                                        <li>Strong supply chain efficiency</li>
+                                    </ul>
+                                </div>
+                                <div class="swot-item weaknesses">
+                                    <h5>⚠️ Weaknesses</h5>
+                                    <ul>
+                                        <li>Higher average price point vs D2C</li>
+                                        <li>Limited trendy/fast-fashion options</li>
+                                        <li>Smaller India-specific collection</li>
+                                    </ul>
+                                </div>
+                                <div class="swot-item opportunities">
+                                    <h5>🚀 Opportunities</h5>
+                                    <ul>
+                                        <li>Expand co-branded collections</li>
+                                        <li>Target Gen-Z with streetwear</li>
+                                        <li>Sustainability-focused marketing</li>
+                                        <li>Tier-2 city expansion</li>
+                                    </ul>
+                                </div>
+                                <div class="swot-item threats">
+                                    <h5>🔴 Threats</h5>
+                                    <ul>
+                                        <li>Aggressive D2C pricing</li>
+                                        <li>Fast-fashion speed to market</li>
+                                        <li>Rising customer acquisition costs</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Presence Tab -->
+                <div id="tab-digital-presence" class="tab-content">
+                    <div class="section-header">
+                        <h2>🌐 Digital Presence & E-commerce Metrics</h2>
+                        <span class="badge badge-info">Omnichannel Analysis</span>
+                    </div>
+
+                    <div class="digital-metrics-grid">
+                        <!-- Website Metrics -->
+                        <div class="digital-card">
+                            <h4>🖥️ Website Performance</h4>
+                            <div class="digital-kpis">
+                                <div class="digi-kpi">
+                                    <span class="digi-value">3.2M</span>
+                                    <span class="digi-label">Monthly Visitors</span>
+                                    <span class="digi-change text-success">+12% MoM</span>
+                                </div>
+                                <div class="digi-kpi">
+                                    <span class="digi-value">4.2%</span>
+                                    <span class="digi-label">Bounce Rate</span>
+                                    <span class="digi-change text-success">-0.8%</span>
+                                </div>
+                                <div class="digi-kpi">
+                                    <span class="digi-value">6:42</span>
+                                    <span class="digi-label">Avg Session</span>
+                                    <span class="digi-change text-success">+0:32</span>
+                                </div>
+                                <div class="digi-kpi">
+                                    <span class="digi-value">1.8s</span>
+                                    <span class="digi-label">Page Load</span>
+                                    <span class="digi-change text-success">-0.3s</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Media -->
+                        <div class="digital-card">
+                            <h4>📱 Social Media Presence</h4>
+                            <div class="social-metrics">
+                                <div class="social-item instagram">
+                                    <span class="social-icon">📸</span>
+                                    <span class="social-name">Instagram</span>
+                                    <span class="social-followers">2.8M</span>
+                                    <span class="social-engagement">4.2% ER</span>
+                                </div>
+                                <div class="social-item facebook">
+                                    <span class="social-icon">📘</span>
+                                    <span class="social-name">Facebook</span>
+                                    <span class="social-followers">1.5M</span>
+                                    <span class="social-engagement">1.8% ER</span>
+                                </div>
+                                <div class="social-item twitter">
+                                    <span class="social-icon">🐦</span>
+                                    <span class="social-name">Twitter/X</span>
+                                    <span class="social-followers">420K</span>
+                                    <span class="social-engagement">2.1% ER</span>
+                                </div>
+                                <div class="social-item youtube">
+                                    <span class="social-icon">📺</span>
+                                    <span class="social-name">YouTube</span>
+                                    <span class="social-followers">180K</span>
+                                    <span class="social-engagement">3.5% ER</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- App Metrics -->
+                        <div class="digital-card">
+                            <h4>📲 Mobile App Metrics</h4>
+                            <div class="app-metrics">
+                                <div class="app-metric">
+                                    <span class="app-label">App Downloads</span>
+                                    <span class="app-value">5.2M</span>
+                                </div>
+                                <div class="app-metric">
+                                    <span class="app-label">DAU/MAU Ratio</span>
+                                    <span class="app-value">28%</span>
+                                </div>
+                                <div class="app-metric">
+                                    <span class="app-label">App Rating</span>
+                                    <span class="app-value">4.5 ⭐</span>
+                                </div>
+                                <div class="app-metric">
+                                    <span class="app-label">Push Open Rate</span>
+                                    <span class="app-value">18%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SEO & Search -->
+                        <div class="digital-card">
+                            <h4>🔍 SEO & Search Visibility</h4>
+                            <div class="seo-metrics">
+                                <div class="seo-item">
+                                    <span class="seo-label">Domain Authority</span>
+                                    <span class="seo-value">72</span>
+                                </div>
+                                <div class="seo-item">
+                                    <span class="seo-label">Organic Keywords</span>
+                                    <span class="seo-value">45K</span>
+                                </div>
+                                <div class="seo-item">
+                                    <span class="seo-label">Search Visibility</span>
+                                    <span class="seo-value">68%</span>
+                                </div>
+                                <div class="seo-item">
+                                    <span class="seo-label">Brand Searches</span>
+                                    <span class="seo-value">890K/mo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Competitor Digital Comparison -->
+                        <div class="digital-card full-width">
+                            <h4>📊 vs Competitors Digital Strength</h4>
+                            <table class="data-table compact">
+                                <thead>
+                                    <tr>
+                                        <th>Brand</th>
+                                        <th>Website Traffic</th>
+                                        <th>Social Followers</th>
+                                        <th>App Downloads</th>
+                                        <th>Domain Auth</th>
+                                        <th>Digital Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="highlighted-row">
+                                        <td><strong>UNIQLO</strong></td>
+                                        <td>3.2M</td>
+                                        <td>4.7M</td>
+                                        <td>5.2M</td>
+                                        <td>72</td>
+                                        <td><span class="badge badge-success">85/100</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bewakoof</td>
+                                        <td>4.5M</td>
+                                        <td>6.2M</td>
+                                        <td>8.1M</td>
+                                        <td>65</td>
+                                        <td><span class="badge badge-warning">78/100</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>The Souled Store</td>
+                                        <td>2.8M</td>
+                                        <td>3.8M</td>
+                                        <td>4.2M</td>
+                                        <td>58</td>
+                                        <td><span class="badge badge-secondary">72/100</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Snitch</td>
+                                        <td>1.5M</td>
+                                        <td>2.1M</td>
+                                        <td>2.8M</td>
+                                        <td>52</td>
+                                        <td><span class="badge badge-secondary">65/100</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Discount Benchmarking Tab -->
+                <div id="tab-discount-bench" class="tab-content">
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <span class="stat-value" id="disc-our-avg">0%</span>
+                            <span class="stat-label">Our Avg Discount</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="disc-market-avg">0%</span>
+                            <span class="stat-label">Market Average</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="disc-gap">0%</span>
+                            <span class="stat-label">Gap vs Market</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="disc-efficiency">-</span>
+                            <span class="stat-label">Efficiency</span>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Discount Strategy Comparison</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="discountCompareChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Discount Depth Distribution</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="discountDepthChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Recommendations Tab -->
+                <div id="tab-ai-recs" class="tab-content">
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <span class="stat-value text-danger" id="ai-critical">0</span>
+                            <span class="stat-label">Critical Actions</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value text-warning" id="ai-high">0</span>
+                            <span class="stat-label">High Priority</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="ai-total">0</span>
+                            <span class="stat-label">Total Recommendations</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value text-success" id="ai-potential-roi">₹0</span>
+                            <span class="stat-label">Potential Monthly ROI</span>
+                        </div>
+                    </div>
+
+                    <!-- AI Recommendations Table -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>🤖 AI-Generated Action Items</h2>
+                            <span class="badge badge-primary">ML-Powered</span>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Product</th>
+                                        <th>Issue Type</th>
+                                        <th>Issue Details</th>
+                                        <th>AI Recommendation</th>
+                                        <th>Expected Impact</th>
+                                        <th>Priority</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="aiRecsTableBody">
+                                    <tr>
+                                        <td colspan="7" class="empty-state">Load data to see AI recommendations</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROI Simulator Module -->
+        <section id="module-simulator" class="module">
+            <div class="module-header">
+                <div>
+                    <h1>ROI Simulator</h1>
+                    <p>What-if analysis for pricing and campaigns</p>
+                </div>
+            </div>
+
+            <div class="simulator-panel">
+                <h3>Price Change Simulation</h3>
+                <div class="sim-controls">
+                    <div class="control-group">
+                        <label>Product ID</label>
+                        <input type="number" id="simProductId" value="1" min="1">
+                    </div>
+                    <div class="control-group">
+                        <label>Price Change %</label>
+                        <input type="number" id="simPriceChange" value="5" min="-50" max="50">
+                    </div>
+                    <button id="runSimulation" class="btn btn-primary">Run Simulation</button>
+                </div>
+
+                <div id="simulationResults" class="sim-results">
+                    <p class="empty-state">Configure parameters and run simulation to see results</p>
+                </div>
+            </div>
+
+            <div class="simulator-panel">
+                <h3>Quick Analysis Presets</h3>
+                <div class="preset-buttons">
+                    <button class="btn btn-secondary"
+                        onclick="window.simulatorModule?.runQuickAnalysis('price_increase_5')">
+                        📈 5% Price Increase (Top 20)
+                    </button>
+                    <button class="btn btn-secondary"
+                        onclick="window.simulatorModule?.runQuickAnalysis('clearance_sale')">
+                        🏷️ Clearance Sale Simulation
+                    </button>
+                    <button class="btn btn-secondary"
+                        onclick="window.simulatorModule?.runQuickAnalysis('retention_blitz')">
+                        👥 Retention Campaign ROI
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Explainability Modal -->
+    <div id="explainModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Price Recommendation Explainability</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="explainContent">
+                <!-- Content injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Uniqlo AI Modules -->
+    <script src="js/uniqlo-data.js"></script>
+    <script src="js/forecasting.js"></script>
+    <script src="js/tqm.js"></script>
+    <script src="js/cltv.js"></script>
+    <script src="js/simulator.js"></script>
+    <script src="js/advanced-pricing.js"></script>
+    <script src="js/benchmarking.js"></script>
+    <script src="js/uniqlo-charts.js"></script>
+    <script src="js/uniqlo-app.js"></script>
+</body>
+
+</html>
